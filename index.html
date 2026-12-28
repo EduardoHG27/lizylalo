@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ana Belén & Tobias - Nuestra Boda </title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Montserrat:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+     <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="header" id="header">
+        <a href="#home" class="logo">B & T</a>
+        
+        <!-- Botón hamburguesa para móvil -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home" class="active">Inicio</a></li>
+            <li><a href="#story">Historia</a></li>
+            <li><a href="#events">Eventos</a></li>
+            <li><a href="#lodging">Hospedaje</a></li>
+            <li><a href="#godparents">Padrinos</a></li>
+            <li><a href="#footer">Contacto</a></li>
+            <!-- Iconos sociales dentro del menú móvil -->
+            <div class="mobile-social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </ul>
+        
+        <!-- Iconos sociales solo visibles en escritorio -->
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </header>
+    
+    <!-- Overlay para cerrar menú al hacer clic fuera -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <section id="home" class="hero">
+    <!-- Carrusel de fondo -->
+    <div class="hero-slideshow" id="heroSlideshow">
+        <div class="hero-slide active" style="background-image: url('imagenes/tov_bel_4.jpeg');"></div>
+        <div class="hero-slide" style="background-image: url('imagenes/tov_bel_5.jpeg');"></div>
+        <div class="hero-slide" style="background-image: url('imagenes/tov_bel_6.jpeg');"></div>
+        <div class="hero-slide" style="background-image: url('imagenes/tov_bel_1.jpeg');"></div>
+    </div>
+    
+    <!-- Indicadores (puntitos) -->
+    <div class="hero-slide-indicators">
+        <button class="hero-indicator active" data-slide="0"></button>
+        <button class="hero-indicator" data-slide="1"></button>
+        <button class="hero-indicator" data-slide="2"></button>
+        <button class="hero-indicator" data-slide="3"></button>
+    </div>
+    
+    <div class="hero-content">
+        <div class="subtitle">Tenemos el honor de invitarlos a</div>
+        <div class="subtitle" style="font-size: 32px; margin-top: -5px;">nuestra boda</div>
+        <h1>Ana Belén <span>&</span> Tobias</h1>
+        <div class="separator"><i class="fas fa-heart"></i></div>
+        <div class="date">SÁBADO, 25 DE JULIO 2026</div>
+    </div>
+</section>
+
+    <section id="story" class="section section-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestra Historia de Amor</h2>
+            <div class="separator" data-aos="fade-up"><i class="fas fa-heart"></i></div>
+            
+            <div class="story-timeline">
+                <div class="story-card" data-aos="fade-up">
+                    <div class="story-image-container">
+                        <img src="imagenes/tov_bel_1.jpeg" alt="Primer Encuentro" class="story-image" onerror="this.src='https://placehold.co/600x600/2E7D32/white?text=2020'">
+                        <div class="story-year">2020</div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-icon"><i class="fas fa-university"></i></div>
+                        <h4>El Primer Encuentro</h4>
+                        <p>Cerca del año 2020 la Universidad Autónoma Chapingo nos llevaría a conocernos, a comenzar a compartir momentos y experiencias académicas como compañeros de salón.</p>
+                    </div>
+                </div>
+
+                <div class="story-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="story-image-container">
+                        <img src="imagenes/tov_bel_2.jpeg" alt="Creciendo Juntos" class="story-image" onerror="this.src='https://placehold.co/600x600/D4AF37/white?text=2023'">
+                        <div class="story-year">2023</div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-icon"><i class="fas fa-heart"></i></div>
+                        <h4>Creciendo Juntos</h4>
+                        <p>¡Nos hicimos novios! La frecuencia de momentos compartidos, la pasión por la agronomía e ideales compaginados nos llevaron a darnos la oportunidad de conocernos mejor.</p>
+                    </div>
+                </div>
+
+                <div class="story-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="story-image-container">
+                        <img src="imagenes/tov_bel_3.jpeg" alt="El Sí Quiero" class="story-image" onerror="this.src='https://placehold.co/600x600/1B5E20/white?text=2026'">
+                        <div class="story-year">2026</div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-icon"><i class="fas fa-ring"></i></div>
+                        <h4>El Sí Quiero</h4>
+                        <p>Después de 3 años de noviazgo decidimos dar el siguiente paso y comprometernos, entregar nuestra vida mutuamente ante Dios por siempre, para ser un matrimonio que se base en el amor y el respeto.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="parents" class="section section-light">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Nuestros Padres</h2>
+        <div class="separator" data-aos="fade-up"><i class="fas fa-heart"></i></div>
+        <p class="section-subtitle" data-aos="fade-up">Quienes nos han guiado y acompañado siempre</p>
+        
+        <div class="parents-grid">
+            <!-- Padres de la Novia -->
+            <div class="parent-card" data-aos="fade-right">
+                <div class="parent-icon"><i class="fas fa-heart"></i></div>
+                <h3>Ruben Dario Castilla Fernández <br> & <br> Ana María Rómulo Mendoza</h3>
+                <div class="parent-role">Padres de la Novia</div>
+            </div>
+
+            <!-- Padres del Novio -->
+            <div class="parent-card" data-aos="fade-left">
+                <div class="parent-icon"><i class="fas fa-heart"></i></div>
+                <h3>Susano Jiménez Salinas <br> & <br> Carmen Santiago Vázquez</h3>
+                <div class="parent-role">Padres del Novio</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+       
+        <section id="godparents" class="section section-beige">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestros Padrinos</h2>
+            <div class="separator" data-aos="fade-up"><i class="fas fa-leaf"></i></div>
+            <p class="section-subtitle" data-aos="fade-up">Acompañan y bendicen este camino</p>
+            
+            <div class="godparents-grid">
+                <div class="godparent-card" data-aos="fade-right">
+                    <div class="godparent-icon"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Noé Samuel Nava Castilla & Verónica Rivera Sánchez</h3>
+                    <div class="godparent-role">Padrinos de Velación</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN SECTION -->
+    <div class="countdown-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">¡Faltan Pocos Días!</h2>
+            <div class="separator" data-aos="fade-up"><i class="fas fa-heart"></i></div>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item"><div class="countdown-number" id="days">00</div><div class="countdown-label">Días</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="hours">00</div><div class="countdown-label">Horas</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">Minutos</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">Segundos</div></div>
+            </div>
+        </div>
+    </div>
+
+    <section id="events" class="section section-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestros Eventos</h2>
+            <div class="separator" data-aos="fade-up"><i class="fas fa-heart"></i></div>
+            <p class="section-subtitle" data-aos="fade-up">Acompaña cada momento especial</p>
+            
+            <div class="detailed-events">
+                <div class="event-detail-card" data-aos="fade-right">
+                    <div class="event-image">
+                        <img src="imagenes/church.png" alt="Ceremonia Religiosa Iglesia" onerror="this.src='https://images.pexels.com/photos/2407642/pexels-photo-2407642.jpeg?auto=compress&cs=tinysrgb&w=600'">
+                    </div>
+                    <div class="event-info">
+                        <h3>✨ Ceremonia Religiosa</h3>
+                        <div class="event-time-icon"><i class="far fa-clock"></i> <span>Sábado 25 de Julio, 14:00 hrs</span></div>
+                        <p class="event-description">Celebraremos nuestro amor ante Dios y nuestra familia más querida. Una ceremonia llena de fe, emociones y votos eternos. Te esperamos para compartir este momento tan especial.</p>
+                        <div class="event-address">
+                            <i class="fas fa-church"></i>
+                            <span>Capilla Padre Jesús, Aquixtla, Puebla. Centro, 73650 Aquixtla, Pue.</span>
+                        </div>
+                        <a href="https://maps.google.com/?q=Parroquia+Padre+Jes%C3%BAs+Aquixtla+Puebla" target="_blank" class="btn-view-more">Ver más <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="event-detail-card" data-aos="fade-left">
+                    <div class="event-image">
+                        <img src="imagenes/campes.jpeg" alt="Recepción Jardín Rancho Campestre" onerror="this.src='https://images.pexels.com/photos/2856371/pexels-photo-2856371.jpeg?auto=compress&cs=tinysrgb&w=600'">
+                    </div>
+                    <div class="event-info">
+                        <h3>🎉 Recepción & Fiesta</h3>
+                        <div class="event-time-icon"><i class="far fa-clock"></i> <span>Sábado 25 de Julio, 16:00 hrs</span></div>
+                        <p class="event-description">Disfrutemos juntos de una velada mágica con música, baile y deliciosa comida típica de la región. Celebración en un entorno familiar rodeados de naturaleza y amor.</p>
+                        <div class="event-address">
+                            <i class="fas fa-tree"></i>
+                            <span>Rancho Campestre, San Vicente, 73650 Tonalapa, Puebla. (Acceso por carretera principal)</span>
+                        </div>
+                        <a href="https://maps.google.com/?q=Rancho+Campestre+San+Vicente+Tonalapa+Puebla" target="_blank" class="btn-view-more">Ver más <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lodging" class="section section-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Opciones de Hospedaje</h2>
+            <div class="separator" data-aos="fade-up"><i class="fas fa-heart"></i></div>
+            <p class="section-subtitle" data-aos="fade-up">Hoteles recomendados</p>
+            
+            <div class="lodging-grid">
+                <div class="lodging-card" data-aos="fade-up">
+                    <div class="lodging-image">
+                        <img src="imagenes/delangel.png" alt="Posada D' Angel" onerror="this.src='https://images.pexels.com/photos/271618/pexels-photo-271618.jpeg?auto=compress&cs=tinysrgb&w=600'">
+                    </div>
+                    <div class="lodging-content">
+                        <h3>Posada D' Angel</h3>
+                        <div class="lodging-location"><i class="fas fa-map-marker-alt"></i> Juárez 8, Centro, 73300 Aquixtla, Pue.</div>
+                        <p class="lodging-description">Posada acogedora con ambiente colonial y servicios de calidad. Ideal para descansar cerca de la ceremonia.</p>
+                        <p class="lodging-price">📞 Reservaciones: 7979718108</p>
+                        <a href="https://maps.app.goo.gl/p68nK2ok7Ciy6hPX7" target="_blank" class="lodging-btn">Ver más</a>
+                    </div>
+                </div>
+
+                <div class="lodging-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="lodging-image">
+                        <img src="imagenes/galavis.png" alt="Hotel Galavis" onerror="this.src='https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=600'">
+                    </div>
+                    <div class="lodging-content">
+                        <h3>Hotel Galaviz</h3>
+                        <div class="lodging-location"><i class="fas fa-map-marker-alt"></i> Zaragoza S/N, Centro, 73620 Aquixtla, Pue.</div>
+                        <p class="lodging-description">Hotel moderno con servicios de calidad y ubicación céntrica. Habitaciones cómodas.</p>
+                        <p class="lodging-price">📞 Reservaciones: 7971144112</p>
+                        <a href="https://maps.app.goo.gl/huGs3y995i9eXzPu7" target="_blank" class="lodging-btn">Ver más</a>
+                    </div>
+                </div>
+
+                <div class="lodging-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="lodging-image">
+                        <img src="imagenes/teocalli.png" alt="Teocalli Boutique" onerror="this.src='https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=600'">
+                    </div>
+                    <div class="lodging-content">
+                        <h3>Teocalli</h3>
+                        <div class="lodging-location"><i class="fas fa-map-marker-alt"></i> Juárez 8, Centro, 73300 Centro, Pue.</div>
+                        <p class="lodging-description">Hotel boutique con ambiente colonial y detalles únicos. Experiencia acogedora.</p>
+                        <p class="lodging-price">📅Consultar disponibilidad</p>
+                        <a href="https://maps.app.goo.gl/u4XMPAvhwHqvFu3N6" target="_blank" class="lodging-btn">Ver más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" class="footer">
+        <h3>Ana Belén & Tobias</h3>
+        <div class="separator"></div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="copyright">
+            <p>© 2025 Ana Belén & Tobias - Nuestra Boda Verde & Dorado</p>
+            <p style="margin-top: 10px; font-size: 11px;">¿Preguntas? Contáctanos: belenytobias@boda.com</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        
+        // Countdown function
+        function updateCountdown() {
+            const targetDate = new Date("July 25, 2026 00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            
+            if (diff <= 0) {
+                document.getElementById('days').innerText = "00";
+                document.getElementById('hours').innerText = "00";
+                document.getElementById('minutes').innerText = "00";
+                document.getElementById('seconds').innerText = "00";
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (86400000)) / (3600000));
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+            
+            document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Menú hamburguesa para dispositivos móviles
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        let menuOpen = false;
+        
+        function closeMenu() {
+            navMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            menuOpen = false;
+            document.body.style.overflow = '';
+        }
+        
+        function openMenu() {
+            navMenu.classList.add('active');
+            menuOverlay.classList.add('active');
+            menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+            menuOpen = true;
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function toggleMenu() {
+            if (menuOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        }
+        
+        menuToggle.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        
+        // Cerrar menú al hacer clic en un enlace
+        const menuLinks = document.querySelectorAll('.nav-menu a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    closeMenu();
+                }
+                
+                // Smooth scroll y header active
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                document.querySelectorAll('.nav-menu a').forEach(link => link.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Reajustar menú al cambiar tamaño de ventana (cerrar si se pasa a escritorio)
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768 && menuOpen) {
+                closeMenu();
+            }
+        });
+
+        (function() {
+    const slides = document.querySelectorAll('.hero-slide');
+    const indicators = document.querySelectorAll('.hero-indicator');
+    let currentSlide = 0;
+    let slideInterval;
+    const intervalTime = 5000; // Cambia cada 5 segundos
+    
+    function goToSlide(index) {
+        // Remover clase active de todos los slides
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+        });
+        // Remover clase active de todos los indicadores
+        indicators.forEach(indicator => {
+            indicator.classList.remove('active');
+        });
+        
+        // Activar el slide y el indicador correspondiente
+        slides[index].classList.add('active');
+        if (indicators[index]) {
+            indicators[index].classList.add('active');
+        }
+        currentSlide = index;
+    }
+    
+    function nextSlide() {
+        let newIndex = currentSlide + 1;
+        if (newIndex >= slides.length) {
+            newIndex = 0;
+        }
+        goToSlide(newIndex);
+    }
+    
+    function startSlideshow() {
+        if (slideInterval) {
+            clearInterval(slideInterval);
+        }
+        slideInterval = setInterval(nextSlide, intervalTime);
+    }
+    
+    function stopSlideshow() {
+        if (slideInterval) {
+            clearInterval(slideInterval);
+        }
+    }
+    
+    // Eventos para los indicadores
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+            stopSlideshow();
+            goToSlide(index);
+            startSlideshow();
+        });
+    });
+    
+    // Pausar carrusel cuando el mouse está sobre el hero (opcional)
+    const heroSection = document.querySelector('.hero');
+    if (heroSection) {
+        heroSection.addEventListener('mouseenter', stopSlideshow);
+        heroSection.addEventListener('mouseleave', startSlideshow);
+        
+        // Para dispositivos táctiles
+        heroSection.addEventListener('touchstart', stopSlideshow);
+        heroSection.addEventListener('touchend', startSlideshow);
+    }
+    
+    // Iniciar el carrusel
+    startSlideshow();
+})();
+    </script>
+</body>
+</html>
