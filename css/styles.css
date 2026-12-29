@@ -7,21 +7,21 @@
 body {
     font-family: 'Montserrat', sans-serif;
     color: #2c2c2c;
-    background-color: #FDFBF7;
+    background-color: #FBF6F0;
     overflow-x: hidden;
 }
 
-/* ========== PALETA DE COLORES ========== */
+/* ========== PALETA DE COLORES TERRACOTA ========== */
 :root {
-    --wedding-green: #2E7D32;
-    --wedding-green-dark: #1B5E20;
-    --wedding-green-light: #4CAF50;
-    --gold: #D4AF37;
-    --gold-light: #FFD700;
-    --gold-dark: #B8860B;
-    --cream-bg: #FDFBF7;
-    --light-green-bg: #F1F8E9;
-    --text-dark: #2E3B2C;
+    --wedding-green:        #C96F4A;  /* terracota principal */
+    --wedding-green-dark:   #8E4A2E;  /* terracota oscuro */
+    --wedding-green-light:  #E08A62;  /* terracota claro */
+    --gold:                 #D9A05B;  /* arena dorada */
+    --gold-light:           #F0C48A;
+    --gold-dark:            #B5763F;
+    --cream-bg:             #FBF6F0;  /* crema cálida */
+    --light-green-bg:       #F6E8DE;  /* beige terracota */
+    --text-dark:            #3A2A22;
 }
 
 /* ========== KEYFRAMES ========== */
@@ -35,7 +35,7 @@ body {
     position: fixed;
     top: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 250, 245, 0.95);
     backdrop-filter: blur(10px);
     padding: 20px 60px;
     display: flex;
@@ -48,8 +48,8 @@ body {
 
 .header.scrolled {
     padding: 15px 60px;
-    background: white;
-    box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+    background: #FFFCF8;
+    box-shadow: 0 5px 30px rgba(142, 74, 46, 0.10);
 }
 
 .logo {
@@ -136,7 +136,7 @@ body {
 
 .menu-toggle:hover {
     color: var(--gold);
-    background: rgba(46, 125, 50, 0.05);
+    background: rgba(201, 111, 74, 0.08);
 }
 
 /* Overlay para móvil */
@@ -163,28 +163,25 @@ body {
     .header {
         padding: 12px 20px;
     }
-    
+
     .header.scrolled {
         padding: 10px 20px;
     }
-    
+
     .logo {
         font-size: 20px;
         letter-spacing: 3px;
     }
-    
-    /* Botón hamburguesa visible y a la derecha */
+
     .menu-toggle {
         display: flex;
         margin-left: auto;
     }
-    
-    /* Ocultar iconos sociales del header en móvil */
+
     .header .social-icons {
         display: none;
     }
-    
-    /* Menú lateral */
+
     .nav-menu {
         position: fixed;
         top: 0;
@@ -192,34 +189,34 @@ body {
         width: 85%;
         max-width: 300px;
         height: 100vh;
-        background: white;
+        background: #FFFCF8;
         flex-direction: column;
         justify-content: flex-start;
         align-items: center;
         gap: 0;
         transition: right 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
         z-index: 999;
-        box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+        box-shadow: -5px 0 30px rgba(142, 74, 46, 0.18);
         padding: 80px 20px 30px;
         margin: 0;
         list-style: none;
         overflow-y: auto;
     }
-    
+
     .nav-menu.active {
         right: 0;
     }
-    
+
     .nav-menu li {
         width: 100%;
         text-align: center;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        border-bottom: 1px solid rgba(217, 160, 91, 0.18);
     }
-    
+
     .nav-menu li:last-child {
         border-bottom: none;
     }
-    
+
     .nav-menu a {
         font-size: 16px;
         letter-spacing: 2px;
@@ -227,40 +224,39 @@ body {
         padding: 18px 0;
         font-weight: 500;
     }
-    
+
     .nav-menu a::after {
         display: none;
     }
-    
+
     .nav-menu a:active {
         color: var(--gold);
     }
-    
-    /* Iconos sociales dentro del menú móvil */
+
     .nav-menu .mobile-social-icons {
         display: flex;
         gap: 30px;
         justify-content: center;
         margin-top: 30px;
         padding-top: 25px;
-        border-top: 1px solid rgba(212, 175, 55, 0.3);
+        border-top: 1px solid rgba(217, 160, 91, 0.3);
         width: 100%;
     }
-    
+
     .nav-menu .mobile-social-icons a {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         width: 40px;
         height: 40px;
-        background: rgba(212, 175, 55, 0.1);
+        background: rgba(217, 160, 91, 0.12);
         border-radius: 50%;
         font-size: 18px;
         color: var(--gold);
         padding: 0;
         transition: all 0.3s;
     }
-    
+
     .nav-menu .mobile-social-icons a:active {
         background: var(--gold);
         color: white;
@@ -273,16 +269,16 @@ body {
     .header {
         padding: 15px 30px;
     }
-    
+
     .nav-menu {
         gap: 25px;
     }
-    
+
     .nav-menu a {
         font-size: 11px;
         letter-spacing: 1.5px;
     }
-    
+
     .social-icons {
         gap: 15px;
     }
@@ -301,7 +297,6 @@ body {
     color: white;
 }
 
-/* Carrusel de fondo */
 .hero-slideshow {
     position: absolute;
     top: 0;
@@ -329,7 +324,6 @@ body {
     opacity: 1;
 }
 
-/* Overlay oscuro para que el texto sea legible */
 .hero::after {
     content: '';
     position: absolute;
@@ -337,7 +331,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(rgba(46, 125, 50, 0.4), rgba(27, 94, 32, 0.5));
+    background: linear-gradient(rgba(201, 111, 74, 0.45), rgba(142, 74, 46, 0.55));
     z-index: 1;
     pointer-events: none;
 }
@@ -390,7 +384,6 @@ body {
     animation: fadeInUp 0.8s ease 0.4s forwards;
 }
 
-/* Indicadores del carrusel (puntitos) */
 .hero-slide-indicators {
     position: absolute;
     bottom: 30px;
@@ -493,14 +486,14 @@ body {
     background: white;
     border-radius: 32px;
     overflow: hidden;
-    box-shadow: 0 15px 35px rgba(46, 125, 50, 0.08);
+    box-shadow: 0 15px 35px rgba(142, 74, 46, 0.10);
     transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    border: 1px solid rgba(212, 175, 55, 0.2);
+    border: 1px solid rgba(217, 160, 91, 0.25);
 }
 
 .story-card:hover {
     transform: translateY(-12px);
-    box-shadow: 0 25px 45px rgba(46, 125, 50, 0.15);
+    box-shadow: 0 25px 45px rgba(142, 74, 46, 0.18);
     border-color: var(--gold);
 }
 
@@ -530,7 +523,7 @@ body {
     position: absolute;
     top: 20px;
     right: 20px;
-    background: rgba(212, 175, 55, 0.9);
+    background: rgba(217, 160, 91, 0.92);
     backdrop-filter: blur(4px);
     color: white;
     font-family: 'Antic Didone', serif;
@@ -559,7 +552,7 @@ body {
 .story-content p {
     font-size: 15px;
     line-height: 1.65;
-    color: #4a5b48;
+    color: #5a4032;
     margin-top: 8px;
 }
 
@@ -595,14 +588,14 @@ body {
     background: white;
     border-radius: 32px;
     overflow: hidden;
-    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+    box-shadow: 0 20px 35px -12px rgba(142, 74, 46, 0.12);
     transition: all 0.4s ease;
-    border: 1px solid rgba(212, 175, 55, 0.25);
+    border: 1px solid rgba(217, 160, 91, 0.28);
 }
 
 .event-detail-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 28px 40px -15px rgba(46, 125, 50, 0.2);
+    box-shadow: 0 28px 40px -15px rgba(142, 74, 46, 0.22);
     border-color: var(--gold);
 }
 
@@ -657,7 +650,7 @@ body {
 .event-description {
     font-size: 16px;
     line-height: 1.6;
-    color: #4a5b48;
+    color: #5a4032;
     margin: 15px 0 20px;
 }
 
@@ -704,7 +697,7 @@ body {
 
 .btn-view-more:hover {
     background: var(--gold);
-    color: var(--wedding-green-dark);
+    color: #FFF8F0;
     border-color: var(--gold);
 }
 
@@ -733,7 +726,7 @@ body {
     padding: 30px 40px;
     border-radius: 16px;
     min-width: 140px;
-    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.1);
+    box-shadow: 0 10px 30px rgba(142, 74, 46, 0.12);
     border-top: 3px solid var(--gold);
 }
 
@@ -766,13 +759,13 @@ body {
     border-radius: 24px;
     overflow: hidden;
     transition: all 0.4s ease;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 10px 30px rgba(142, 74, 46, 0.07);
+    border: 1px solid rgba(217, 160, 91, 0.25);
 }
 
 .lodging-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 25px 45px rgba(46, 125, 50, 0.12);
+    box-shadow: 0 25px 45px rgba(142, 74, 46, 0.15);
     border-color: var(--gold);
 }
 
@@ -804,7 +797,7 @@ body {
 }
 
 .lodging-location {
-    color: var(--gold);
+    color: var(--gold-dark);
     font-size: 13px;
     letter-spacing: 1px;
     margin-bottom: 15px;
@@ -815,7 +808,7 @@ body {
 
 .lodging-description {
     font-size: 14px;
-    color: #666;
+    color: #6b5a4e;
     line-height: 1.6;
     margin-bottom: 20px;
 }
@@ -844,11 +837,11 @@ body {
 
 .lodging-btn:hover {
     background: var(--gold);
-    color: var(--wedding-green-dark);
+    color: #FFF8F0;
     border-color: var(--gold);
 }
 
-/* ========== PADRES (TEXTO MÁS GRANDE) ========== */
+/* ========== PADRES ========== */
 .parents-grid {
     display: flex;
     flex-direction: column;
@@ -865,9 +858,9 @@ body {
     text-align: center;
     width: 100%;
     max-width: 550px;
-    box-shadow: 0 20px 40px rgba(46, 125, 50, 0.12);
+    box-shadow: 0 20px 40px rgba(142, 74, 46, 0.14);
     transition: transform 0.3s ease;
-    border: 2px solid rgba(212, 175, 55, 0.6);
+    border: 2px solid rgba(217, 160, 91, 0.6);
 }
 
 .parent-card:hover {
@@ -899,7 +892,7 @@ body {
     font-weight: 500;
 }
 
-/* ========== PADRINOS (TEXTO MÁS GRANDE) ========== */
+/* ========== PADRINOS ========== */
 .godparents-grid {
     display: flex;
     justify-content: center;
@@ -915,9 +908,9 @@ body {
     text-align: center;
     min-width: 380px;
     max-width: 600px;
-    box-shadow: 0 20px 40px rgba(46, 125, 50, 0.12);
+    box-shadow: 0 20px 40px rgba(142, 74, 46, 0.14);
     transition: transform 0.3s ease;
-    border: 2px solid rgba(212, 175, 55, 0.6);
+    border: 2px solid rgba(217, 160, 91, 0.6);
 }
 
 .godparent-card:hover {
@@ -950,10 +943,100 @@ body {
     font-weight: 500;
 }
 
+/* ========== BLOQUES DE INFORMACIÓN PENDIENTE ========== */
+.pending-block {
+    background: #FFF6EC;
+    border: 2px dashed #E0A574;
+    border-radius: 24px;
+    padding: 28px 30px;
+    margin-top: 50px;
+    color: #6b4429;
+}
+
+.pending-block h3 {
+    font-family: 'Antic Didone', serif;
+    font-size: 22px;
+    color: #A9522E;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pending-block h3 i {
+    color: #E0A574;
+}
+
+.pending-block ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px 24px;
+}
+
+.pending-block li {
+    font-size: 14px;
+    line-height: 1.6;
+    padding-left: 22px;
+    position: relative;
+}
+
+.pending-block li::before {
+    content: '\f071';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    color: #E0A574;
+    font-size: 11px;
+    top: 3px;
+}
+
+.pending-card {
+    border-style: dashed !important;
+    border-color: #E0A574 !important;
+    background: #FFF9F4;
+}
+
+.pending-note {
+    font-size: 14px;
+    color: #8a6a55;
+    font-style: italic;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+.pending-inline {
+    font-size: 13px;
+    color: #A9522E;
+    background: #FFF1E4;
+    border-left: 3px solid #E0A574;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 8px 0 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+}
+
+.pending-inline.center {
+    justify-content: center;
+    text-align: center;
+    max-width: 700px;
+    margin: 40px auto 0;
+}
+
+.pending-text {
+    color: #A9522E;
+    font-weight: 600;
+    border-bottom: 1px dashed #E0A574;
+}
+
 /* ========== FOOTER ========== */
 .footer {
-    background: #1B2E1A;
-    color: #aaa;
+    background: #2B1E18;
+    color: #b8a89a;
     text-align: center;
     padding: 80px 20px 40px;
 }
@@ -976,7 +1059,7 @@ body {
 }
 
 .footer .social-icons a {
-    color: #aaa;
+    color: #b8a89a;
 }
 
 .footer .social-icons a:hover {
@@ -985,151 +1068,190 @@ body {
 
 .copyright {
     font-size: 12px;
-    opacity: 0.5;
+    opacity: 0.6;
     margin-top: 40px;
 }
 
 /* ========== RESPONSIVE GENERAL ========== */
 @media (max-width: 992px) {
-    .hero-content h1 { 
-        font-size: 55px; 
-        letter-spacing: 6px; 
+    .hero-content h1 {
+        font-size: 55px;
+        letter-spacing: 6px;
     }
-    .lodging-grid { 
-        grid-template-columns: repeat(2, 1fr); 
+
+    .lodging-grid {
+        grid-template-columns: repeat(2, 1fr);
         gap: 30px;
     }
-    .event-detail-card { 
-        flex-direction: column; 
+
+    .event-detail-card {
+        flex-direction: column;
     }
-    .event-image { 
-        min-height: 280px; 
+
+    .event-image {
+        min-height: 280px;
     }
-    .event-info { 
-        padding: 30px 25px; 
+
+    .event-info {
+        padding: 30px 25px;
     }
+
     .section-title {
         font-size: 40px;
     }
-    
-    /* Ajustes responsive para padres */
+
     .parent-card {
         max-width: 480px;
         padding: 35px 30px;
     }
+
     .parent-card h3 {
         font-size: 28px;
     }
+
     .parent-role {
         font-size: 22px;
     }
-    
-    /* Ajustes responsive para padrinos */
+
     .godparent-card {
         min-width: 320px;
         padding: 35px 30px;
     }
+
     .godparent-card h3 {
         font-size: 28px;
     }
+
     .godparent-role {
         font-size: 22px;
     }
 }
 
 @media (max-width: 768px) {
-    .hero-content h1 { 
-        font-size: 38px; 
-        letter-spacing: 4px; 
+    .hero-content h1 {
+        font-size: 38px;
+        letter-spacing: 4px;
     }
+
     .hero-content .subtitle {
         font-size: 25px;
     }
+
     .hero-content .date {
         font-size: 12px;
         letter-spacing: 3px;
     }
+
     .hero {
         min-height: 550px;
     }
+
     .hero-slide {
         background-attachment: scroll;
     }
-    .section-title { 
-        font-size: 32px; 
+
+    .section-title {
+        font-size: 32px;
         letter-spacing: 3px;
     }
+
     .section-subtitle {
         font-size: 20px;
         margin-bottom: 40px;
     }
+
     .countdown {
         gap: 20px;
     }
-    .countdown-item { 
-        padding: 20px 25px; 
-        min-width: 100px; 
+
+    .countdown-item {
+        padding: 20px 25px;
+        min-width: 100px;
     }
-    .countdown-number { 
-        font-size: 36px; 
+
+    .countdown-number {
+        font-size: 36px;
     }
+
     .countdown-label {
         font-size: 9px;
         letter-spacing: 2px;
     }
-    .lodging-grid { 
-        grid-template-columns: 1fr; 
+
+    .lodging-grid {
+        grid-template-columns: 1fr;
     }
+
     .story-card {
         max-width: 100%;
     }
+
     .section {
         padding: 80px 20px;
     }
+
     .hero-indicator {
         width: 8px;
         height: 8px;
     }
+
     .hero-indicator.active {
         width: 18px;
     }
-    
-    /* Textos más grandes para móvil - SECCIÓN PADRES */
+
     .parent-card {
         max-width: 100%;
         padding: 30px 25px;
     }
+
     .parent-card h3 {
         font-size: 26px;
         line-height: 1.4;
     }
+
     .parent-role {
         font-size: 20px;
     }
+
     .parent-icon {
         font-size: 48px;
     }
-    
-    /* Textos más grandes para móvil - SECCIÓN PADRINOS */
+
     .godparent-card {
         min-width: 100%;
         padding: 30px 25px;
     }
+
     .godparent-card h3 {
         font-size: 26px;
     }
+
     .godparent-role {
         font-size: 20px;
     }
+
     .godparent-icon {
         font-size: 48px;
     }
-    
+
     #parents .section-subtitle {
         font-size: 22px;
     }
+
     #godparents .section-subtitle {
         font-size: 20px;
+    }
+
+    .pending-block {
+        padding: 22px 20px;
+    }
+
+    .pending-block ul {
+        grid-template-columns: 1fr;
+    }
+
+    .pending-block h3 {
+        font-size: 19px;
     }
 }
 
@@ -1138,72 +1260,85 @@ body {
         font-size: 28px;
         letter-spacing: 3px;
     }
+
     .hero-content .subtitle {
         font-size: 22px;
     }
+
     .section-title {
         font-size: 26px;
     }
+
     .story-content h4 {
         font-size: 22px;
     }
+
     .event-info h3 {
         font-size: 26px;
     }
+
     .countdown-item {
         padding: 15px 18px;
         min-width: 70px;
     }
+
     .countdown-number {
         font-size: 28px;
     }
-    .btn-view-more, .lodging-btn {
+
+    .btn-view-more,
+    .lodging-btn {
         padding: 8px 20px;
         font-size: 11px;
     }
+
     .section-subtitle {
         font-size: 18px;
     }
+
     .event-detail-card .event-description,
     .lodging-description {
         font-size: 16px;
         line-height: 1.7;
     }
-    
-    /* Ajustes para móviles muy pequeños - SECCIÓN PADRES */
+
     .parent-card {
         padding: 25px 20px;
     }
+
     .parent-card h3 {
         font-size: 24px;
     }
+
     .parent-role {
         font-size: 18px;
     }
+
     .parent-icon {
         font-size: 40px;
     }
-    
-    /* Ajustes para móviles muy pequeños - SECCIÓN PADRINOS */
+
     .godparent-card {
         padding: 25px 20px;
     }
+
     .godparent-card h3 {
         font-size: 22px;
     }
+
     .godparent-role {
         font-size: 18px;
     }
+
     .godparent-icon {
         font-size: 40px;
     }
-    
+
     #parents .section-subtitle {
         font-size: 20px;
     }
+
     #godparents .section-subtitle {
         font-size: 18px;
     }
-
-    
 }
