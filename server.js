@@ -40,5 +40,17 @@ app.post('/api/rsvp', async (req, res) => {
   }
 });
 
+app.get('/api/rsvp', async (req, res) => {
+  try {
+    const result = await pool.query(
+      'SELECT id, name, attendance, message, created_at FROM rsvp ORDER BY created_at DESC'
+    );
+    res.json({ ok: true, data: result.rows });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ ok: false });
+  }
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, '0.0.0.0', () => console.log(`Servidor en puerto ${PORT}`));

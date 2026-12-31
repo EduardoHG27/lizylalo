@@ -319,6 +319,49 @@
         </div>
     </footer>
 
+    <!-- ================= BOTÓN SECRETO + PANEL ADMIN ================= -->
+    <div id="secretTrigger" style="
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 60px;
+        height: 60px;
+        z-index: 9999;
+        cursor: default;
+        opacity: 0;
+    "></div>
+
+    <div id="adminPanel" style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.85);
+        z-index: 10000;
+        overflow-y: auto;
+        padding: 20px;
+        font-family: 'Montserrat', sans-serif;
+    ">
+        <div style="
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            color: #333;
+        ">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                <h2 style="margin:0;font-family:'Antic Didone',serif;color:#C96F4A;">Confirmaciones de Asistencia</h2>
+                <button id="closeAdmin" style="
+                    background:#C96F4A;color:#fff;border:none;border-radius:8px;
+                    padding:8px 16px;cursor:pointer;font-size:14px;">
+                    Cerrar
+                </button>
+            </div>
+            <div id="adminSummary" style="margin-bottom:20px;font-size:15px;color:#555;"></div>
+            <div id="adminList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+    </div>
+
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init({ duration: 800, once: true });
@@ -466,6 +509,98 @@
                 status.textContent = 'Error de conexión, intenta más tarde.';
             }
         });
+
+        // ================= ADMIN SECRETO =================
+        (function() {
+            const trigger = document.getElementById('secretTrigger');
+            const panel = document.getElementById('adminPanel');
+            const list = document.getElementById('adminList');
+            const summary = document.getElementById('adminSummary');
+            const closeBtn = document.getElementById('closeAdmin');
+
+            let clicks = 0;
+            let clickTimer = null;
+
+            trigger.addEventListener('click', () => {
+                clicks++;
+                clearTimeout(clickTimer);
+                clickTimer = setTimeout(() => { clicks = 0; }, 1500);
+                if (clicks >= 3) {
+                    clicks = 0;
+                    clearTimeout(clickTimer);
+                    openPanel();
+                }
+            });
+
+            async function openPanel() {
+                panel.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                list.innerHTML = '<p style="color:#888;">Cargando...</p>';
+                summary.textContent = '';
+
+                try {
+                    const res = await fetch('/api/rsvp');
+                    const json = await res.json();
+                    if (!json.ok) throw new Error('Error al cargar');
+
+                    const data = json.data || [];
+                    const yes = data.filter(d => d.attendance === 'YES').length;
+                    const no = data.filter(d => d.attendance === 'NO').length;
+                    const maybe = data.filter(d => d.attendance === 'MAYBE').length;
+
+                    summary.innerHTML = `
+                        <strong>Total:</strong> ${data.length} &nbsp;|&nbsp;
+                        <span style="color:#2e7d32;">Sí: ${yes}</span> &nbsp;|&nbsp;
+                        <span style="color:#c62828;">No: ${no}</span> &nbsp;|&nbsp;
+                        <span style="color:#f9a825;">Tal vez: ${maybe}</span>
+                    `;
+
+                    if (data.length === 0) {
+                        list.innerHTML = '<p style="color:#888;">Aún no hay confirmaciones.</p>';
+                        return;
+                    }
+
+                    const badge = (att) => {
+                        if (att === 'YES') return '<span style="background:#e8f5e9;color:#2e7d32;padding:2px 8px;border-radius:6px;font-size:12px;">Sí asistirá</span>';
+                        if (att === 'NO') return '<span style="background:#ffebee;color:#c62828;padding:2px 8px;border-radius:6px;font-size:12px;">No asistirá</span>';
+                        return '<span style="background:#fff8e1;color:#f9a825;padding:2px 8px;border-radius:6px;font-size:12px;">Tal vez</span>';
+                    };
+
+                    list.innerHTML = data.map(d => `
+                        <div style="border:1px solid #eee;border-radius:10px;padding:14px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                                <strong style="font-size:15px;">${escapeHtml(d.name)}</strong>
+                                ${badge(d.attendance)}
+                            </div>
+                            ${d.message ? `<p style="margin:6px 0 0;color:#555;font-size:14px;">${escapeHtml(d.message)}</p>` : ''}
+                            <p style="margin:6px 0 0;color:#999;font-size:12px;">
+                                ${new Date(d.created_at).toLocaleString('es-MX')}
+                            </p>
+                        </div>
+                    `).join('');
+                } catch (err) {
+                    list.innerHTML = '<p style="color:#c62828;">Error al cargar las confirmaciones.</p>';
+                }
+            }
+
+            function escapeHtml(s) {
+                return String(s).replace(/[&<>"']/g, c => ({
+                    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+                })[c]);
+            }
+
+            closeBtn.addEventListener('click', () => {
+                panel.style.display = 'none';
+                document.body.style.overflow = '';
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && panel.style.display === 'block') {
+                    panel.style.display = 'none';
+                    document.body.style.overflow = '';
+                }
+            });
+        })();
     </script>
 </body>
 </html>
